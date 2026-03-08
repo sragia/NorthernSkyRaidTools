@@ -45,6 +45,18 @@ function NSAPI:Broadcast(event, channel, ...)
 end
 ]]
 
+local CompressString = function(str)
+    local compressed = LibDeflate:CompressDeflate(str)
+    local encoded = LibDeflate:EncodeForWoWAddonChannel(compressed)
+    return encoded
+end
+
+local DecompressString = function(str)
+    local decoded = LibDeflate:DecodeForWoWAddonChannel(str)
+    local decompressed = LibDeflate:DecompressDeflate(decoded)
+    return decompressed
+end
+
 function NSI:Broadcast(event, channel, ...) -- using internal broadcast function for anything inside the addon to prevent users to send stuff they shouldn't be sending
     local message = event
     local argTable = {...}
@@ -62,8 +74,6 @@ function NSI:Broadcast(event, channel, ...) -- using internal broadcast function
 
         if argType == "table" then
             functionArg = LibSerialize:Serialize(functionArg)
-            functionArg = LibDeflate:CompressDeflate(functionArg)
-            functionArg = LibDeflate:EncodeForWoWAddonChannel(functionArg)
             message = string.format("%s"..del.."%s(%s)", message, tostring(functionArg), argType)
         else
             if argType ~= "string" and argType ~= "number" and argType ~= "boolean" then
@@ -73,6 +83,7 @@ function NSI:Broadcast(event, channel, ...) -- using internal broadcast function
             message = string.format("%s"..del.."%s(%s)", message, tostring(functionArg), argType)
         end
     end
+    message = CompressString(message)
     if channel == "WHISPER" then -- create "fake" whisper addon msg that actually just uses RAID instead and will be checked on receive
         AceComm:SendCommMessage("NSI_WHISPER", message, "RAID")
     else
@@ -81,6 +92,7 @@ function NSI:Broadcast(event, channel, ...) -- using internal broadcast function
 end
 
 local function ReceiveComm(text, chan, sender, whisper, internal)
+    text = DecompressString(text)
     local argTable = {strsplit(del, text)}
     local event = argTable[1]
     if (UnitExists(sender) and (UnitInRaid(sender) or UnitInParty(sender))) or (chan == "GUILD" and allowedcomms[event]) then -- block addon msg's from outside the raid, only exception being the guild nickname comms.
@@ -105,8 +117,6 @@ local function ReceiveComm(text, chan, sender, whisper, internal)
                 argValue = argValue == "true" or false
                 tonext = nil
             elseif argType == "table" then
-                argValue = LibDeflate:DecodeForWoWAddonChannel(argValue)
-                argValue = LibDeflate:DecompressDeflate(argValue)
                 local success, t = LibSerialize:Deserialize(argValue)
                 if success then
                     argValue = t
