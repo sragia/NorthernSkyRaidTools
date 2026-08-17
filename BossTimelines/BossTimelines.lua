@@ -271,6 +271,16 @@ NSI.BossTimelineNames = {
     [3306] = "Chimaerus",
     [3134] = "Nexus King Saladhaar",
     [3135] = "Dimensius the All Devouring",
+    [3470] = "Nek'zali the Soulcoiler",
+    [3445] = "Entombed Sentinels",
+    [3455] = "Vashnik the Malignant",
+    [3497] = "The Lost Explorers",
+    [3420] = "Sszorak",
+    [3421] = "The Twin Fangs",
+    [3429] = "The Coiled Altar",
+    [3492] = "Ula'tek",
+    [3159] = "Rotmire",
+    [3379] = "Nymrissa Wavecaller",
 }
 
 --------------------------------------------------------------------------------

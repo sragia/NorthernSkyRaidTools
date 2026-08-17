@@ -12,4 +12,16 @@
     <Script file="Chimaerus.lua"/>
     <Script file="DimensiusTheAllDevouring.lua"/>
     <Script file="NexusKingSaladhaar.lua"/>
+
+    <!-- Season 2 -->
+    <Script file="Nekzali.lua"/>
+    <Script file="EntombedSentinels.lua"/>
+    <Script file="Vashnik.lua"/>
+    <Script file="TheLostExplorers.lua"/>
+    <Script file="Sszorak.lua"/>
+    <Script file="TheTwinFangs.lua"/>
+    <Script file="TheCoiledAltar.lua"/>
+    <Script file="Ulatek.lua"/>
+    <Script file="Rotmire.lua"/>
+    <Script file="NymrissaWavecaller.lua"/>
 </Ui>
